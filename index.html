@@ -183,7 +183,7 @@ footer .hand{color:#fff;font-size:clamp(20px,3.2vw,30px)}
     <div><b>2,690.-</b><span>ต่อท่าน จองพร้อมที่พัก <s>3,500</s></span></div>
     <div><b>15 ม.ค.–10 มิ.ย. 70</b><span>เที่ยวสบาย อังคาร–พฤหัสฯ</span></div>
     <div><b>จอยกรุ๊ป 6–9 ท่าน/คัน</b><span>กรุ๊ปส่วนตัว 6 ท่านขึ้นไป · สูงสุด 18 ท่าน/ทริป</span></div>
-    <div><b>มัดจำ 500.-</b><span>ต่อท่าน ล็อกสิทธิ์ทันที</span></div>
+    <div><b>มัดจำ 500.-</b><span>ต่อท่าน ล็อคสิทธิ์ทันที</span></div>
   </div>
   <div class="btns"><a class="btn fill" href="#book">จองแพ็กเกจเลย</a><a class="btn" href="#plan">ดูกำหนดการ</a></div>
 </div>
@@ -224,7 +224,7 @@ footer .hand{color:#fff;font-size:clamp(20px,3.2vw,30px)}
       <div class="day"><div class="pic"><span class="tape a"></span><div class="photo" data-img="alms"></div><span class="tape b"></span></div>
         <div><h3>Day 3 <span class="note">วันพฤหัสบดี</span></h3><ul>
           <li><b>06.00 น.</b> รับประทานอาหารเช้า ณ ที่พัก</li>
-          <li><b>07.00–08.00 น.</b> ล่องเรือชมวิถีชีวิตเรือนแพ สะแกกรัง</li>
+          <li><b>07.00–08.00 น.</b> ใส่บาตร เดินชมตลาดเช้า และล่องเรือชมวิถีชีวิตเรือนแพสะแกกรัง</li>
           <li><b>09.00–10.00 น.</b> สักการะสิ่งศักดิ์สิทธิ์ ณ ศาลหลักเมือง และวัดอุโบสถาราม</li></ul></div></div>
     </div>
     <p class="note" style="margin-top:20px;text-align:center">กิจกรรมในเขตรักษาพันธุ์สัตว์ป่าห้วยขาแข้งเป็นไปตามประกาศของเขตฯ ในช่วงเวลาเดินทาง</p>
@@ -238,7 +238,7 @@ footer .hand{color:#fff;font-size:clamp(20px,3.2vw,30px)}
       <div class="pcard"><span class="ribbon">คุ้มที่สุด</span><h3 style="font-size:24px">แบบที่ 1 จองพร้อมที่พักโครงการ</h3><div class="big">2,690 บาท/ท่าน</div><p class="note">เลือกที่พักที่ร่วมโครงการ 10 แห่ง จ่ายเพิ่มค่าห้อง 2 คืน เพียง 800 / 1,400 / 2,400 บาท/ท่าน</p></div>
       <div class="pcard"><h3 style="font-size:24px">แบบที่ 2 จองเฉพาะแพ็กเกจทริป</h3><div class="big">2,990 บาท/ท่าน</div><p class="note">สำหรับท่านที่จัดหาที่พักเองตามอัธยาศัย (ไม่รวมค่าที่พัก)</p></div>
     </div>
-    <ul class="incl"><li>รถนำเที่ยวตลอดเส้นทาง</li><li>อาหารมื้อหลัก</li><li>กิจกรรมล่องเรือ 2 รอบ</li><li>ค่าธรรมเนียมเข้าชมสถานที่ครบ</li></ul>
+    <ul class="incl"><li>รถนำเที่ยวตลอดเส้นทาง</li><li>อาหาร 5 มื้อ</li><li>ล่องเรือห้วยขาแข้ง</li><li>ล่องเรือแม่น้ำสะแกกรัง</li><li>ค่าธรรมเนียมเข้าชมสถานที่ครบ</li></ul>
     <div id="tiers"></div>
   </div>
 </section>
@@ -254,7 +254,7 @@ footer .hand{color:#fff;font-size:clamp(20px,3.2vw,30px)}
 <section class="band" id="book">
   <div class="wrap">
     <h2>★ จองง่าย... มัดจำเพียง 500 บาท/ท่าน ★</h2>
-    <p class="lead">เลือกรอบหลัก 1 รอบ และรอบสำรองอีก 2 รอบ (รวม 3 ช่วงเวลา) เพื่อความชัวร์ในการจัดกรุ๊ปและล็อกห้องพัก</p>
+    <p class="lead">เลือกรอบหลัก 1 รอบ และรอบสำรองอีก 2 รอบ (รวม 3 ช่วงเวลา) เพื่อความชัวร์ในการจัดกรุ๊ปและล็อคห้องพัก</p>
     <div class="book">
       <form class="card" id="f" novalidate>
         <fieldset><legend>รูปแบบกรุ๊ป</legend>
@@ -374,7 +374,7 @@ const API = 'https://script.google.com/macros/s/AKfycbxDrhrwwGt-zgYzeZ-Ds89aHKdI
 const live = !/[?&]demo\b/.test(location.search);
 const call = data => fetch(API, {method:'POST', body: JSON.stringify(data), credentials:'omit', redirect:'follow'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
 const PKG = {stay: 2690, own: 2990}, DEP = 500;
-const HOTELS = [['h01','น้ำหอม รีสอร์ท','อ.ทัพทัน',800],['h02','เรนทรี โฮมสเตย์','เกาะเทโพ',800],['h03','ทุ่งเกาะเทโพโอเค','เกาะเทโพ',800],['h04','พญาไม้ รีสอร์ท','เกาะเทโพ',800],['h05','ธาราฮิลล์ อุทัยธานี','อ.เมือง · ห้องราคา 800',800],['h11','ธาราฮิลล์ อุทัยธานี','อ.เมือง · ห้องราคา 1,400',1400],['h06','กบอุทัย รีสอร์ท','อ.เมือง',1400],['h07','บ้านน่านอน','อ.เมือง',1400],['h08','อุทัยธานี รีสอร์ท','อ.เมือง',1400],['h09','ค่ำนี้ที่อุทัย','อ.เมือง',1400],['h10','อุไทย เฮอริเทจ','อ.เมือง',2400]];
+const HOTELS = [['h01','น้ำหอม รีสอร์ท','อ.ทัพทัน',800],['h02','เรนทรี โฮมสเตย์','เกาะเทโพ',800],['h03','ทุ่งเกาะเทโพโอเค','เกาะเทโพ',800],['h04','พญาไม้ รีสอร์ท','เกาะเทโพ',800],['h05','ธาราฮิลล์ อุทัยธานี','อ.เมือง',800],['h06','กบอุทัย รีสอร์ท','อ.เมือง',1400],['h07','บ้านน่านอน','อ.เมือง',1400],['h08','อุทัยธานี รีสอร์ท','อ.เมือง',1400],['h09','ค่ำนี้ที่อุทัย','อ.เมือง',1400],['h10','อุไทย เฮอริเทจ','อ.เมือง',2400]];
 const ROUND_IDS = ['2027-01-19','2027-01-26','2027-02-02','2027-02-09','2027-02-16','2027-02-23','2027-03-02','2027-03-09','2027-03-16','2027-03-23','2027-03-30','2027-04-20','2027-04-27','2027-05-11','2027-05-25','2027-06-01','2027-06-08'];
 const MON = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 let CAP = 18, people = 2;
@@ -392,12 +392,12 @@ function renderTiers(){
 }
 function renderRounds(){
   $('roundList').innerHTML = rounds.map(r => { const l = left(r), cls = !r.open ? 'closed' : l === 0 ? 'full' : l <= 4 ? 'hot' : '';
-    const info = !r.open ? 'ปิดรับจองแล้ว' : l === 0 ? 'เต็มแล้ว' : `ว่าง ${l} จาก ${CAP} ที่`;
+    const info = !r.open ? 'ปิดรับจองแล้ว' : l === 0 ? 'เต็มแล้ว' : `ว่าง ${l} ที่ จาก ${CAP} ที่`;
     return `<div class="round ${cls}"><b>${span(r.start)}</b><div class="m"><i style="width:${Math.min(100, r.used/CAP*100)}%"></i></div><small>${info}</small></div>`; }).join('');
   const keep = ['round','b1','b2'].map(id => $(id).value);
   ['round','b1','b2'].forEach((id, k) => {
     const opts = rounds.map(r => { const l = left(r), dis = !r.open || (id === 'round' && l === 0);
-      return `<option value="${r.id}" ${dis?'disabled':''}>${span(r.start)}${!r.open?' (ปิดรับ)':id==='round'?(l===0?' (เต็ม)':` · ว่าง ${l}`):''}</option>`; }).join('');
+      return `<option value="${r.id}" ${dis?'disabled':''}>${span(r.start)}${!r.open?' (ปิดรับ)':id==='round'?(l===0?' (เต็ม)':` · ว่าง ${l} ที่`):''}</option>`; }).join('');
     $(id).innerHTML = `<option value="">— เลือกรอบ —</option>` + opts;
     if (keep[k]) $(id).value = keep[k];
   });
