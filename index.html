@@ -254,7 +254,7 @@ footer .hand{color:#fff;font-size:clamp(20px,3.2vw,30px)}
 <section class="band" id="book">
   <div class="wrap">
     <h2>★ จองง่าย... มัดจำเพียง 500 บาท/ท่าน ★</h2>
-    <p class="lead">เลือกรอบหลัก 1 รอบ และรอบสำรองอีก 2 รอบ (รวม 3 ช่วงเวลา) เพื่อความชัวร์ในการจัดกรุ๊ปและล็อคห้องพัก</p>
+    <p class="lead">เลือกรอบเดินทาง กรอกข้อมูล แล้วโอนมัดจำเพื่อล็อคที่นั่งและห้องพัก</p>
     <div class="book">
       <form class="card" id="f" novalidate>
         <fieldset><legend>รูปแบบกรุ๊ป</legend>
@@ -271,8 +271,7 @@ footer .hand{color:#fff;font-size:clamp(20px,3.2vw,30px)}
           <div id="hotelBox" style="margin-top:12px"><label class="l" for="hotel">เลือกที่พัก</label><select id="hotel"></select></div>
         </fieldset>
         <fieldset><legend>รอบเดินทาง</legend>
-          <div class="row"><div><label class="l" for="round">รอบหลัก</label><select id="round"></select></div><div><label class="l" for="b1">รอบสำรอง 1</label><select id="b1"></select></div></div>
-          <div class="row"><div><label class="l" for="b2">รอบสำรอง 2</label><select id="b2"></select></div>
+          <div class="row"><div><label class="l" for="round">รอบเดินทาง</label><select id="round"></select></div>
             <div><span class="l">จำนวนผู้เดินทาง</span><div class="stepper"><button type="button" id="minus" aria-label="ลดจำนวน">−</button><output id="people">2</output><button type="button" id="plus" aria-label="เพิ่มจำนวน">+</button><span class="note">ท่าน</span></div></div></div>
         </fieldset>
         <fieldset><legend>ข้อมูลผู้จอง</legend>
@@ -394,8 +393,8 @@ function renderRounds(){
   $('roundList').innerHTML = rounds.map(r => { const l = left(r), cls = !r.open ? 'closed' : l === 0 ? 'full' : l <= 4 ? 'hot' : '';
     const info = !r.open ? 'ปิดรับจองแล้ว' : l === 0 ? 'เต็มแล้ว' : `ว่าง ${l} ที่ จาก ${CAP} ที่`;
     return `<div class="round ${cls}"><b>${span(r.start)}</b><div class="m"><i style="width:${Math.min(100, r.used/CAP*100)}%"></i></div><small>${info}</small></div>`; }).join('');
-  const keep = ['round','b1','b2'].map(id => $(id).value);
-  ['round','b1','b2'].forEach((id, k) => {
+  const keep = ['round'].map(id => $(id).value);
+  ['round'].forEach((id, k) => {
     const opts = rounds.map(r => { const l = left(r), dis = !r.open || (id === 'round' && l === 0);
       return `<option value="${r.id}" ${dis?'disabled':''}>${span(r.start)}${!r.open?' (ปิดรับ)':id==='round'?(l===0?' (เต็ม)':` · ว่าง ${l} ที่`):''}</option>`; }).join('');
     $(id).innerHTML = `<option value="">— เลือกรอบ —</option>` + opts;
@@ -454,11 +453,9 @@ $('copyAcc').addEventListener('click', async () => { try { await navigator.clipb
 $('f').addEventListener('submit', e => {
   e.preventDefault();
   const msg = $('msg'), c = calc();
-  const d = {action:'rak_book', group:(document.querySelector('input[name=group]:checked')||{}).value||'join', type:c.type, hotel:$('hotel').value, round:$('round').value, backup1:$('b1').value, backup2:$('b2').value, people,
+  const d = {action:'rak_book', group:(document.querySelector('input[name=group]:checked')||{}).value||'join', type:c.type, hotel:$('hotel').value, round:$('round').value, people,
     name:$('name').value.trim(), phone:$('phone').value.replace(/\D/g,''), line:$('line').value.trim(), note:$('note').value.trim(), consent:$('consent').checked};
-  if (!d.round) return msg.textContent = 'กรุณาเลือกรอบหลัก';
-  if (!d.backup1 || !d.backup2) return msg.textContent = 'กรุณาเลือกรอบสำรองให้ครบ 2 รอบ';
-  if (new Set([d.round,d.backup1,d.backup2]).size < 3) return msg.textContent = 'รอบหลักและรอบสำรองต้องไม่ซ้ำกัน';
+  if (!d.round) return msg.textContent = 'กรุณาเลือกรอบเดินทาง';
   if (c.r && people > left(c.r)) return msg.textContent = `รอบนี้เหลือที่นั่ง ${left(c.r)} ที่`;
   if (d.group === 'private' && people < 6) return msg.textContent = 'กรุ๊ปส่วนตัวต้องมีผู้เดินทาง 6 ท่านขึ้นไป';
   if (d.name.length < 4) return msg.textContent = 'กรุณากรอกชื่อ–นามสกุล';
