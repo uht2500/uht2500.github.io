@@ -182,7 +182,7 @@ footer .hand{color:#fff;font-size:clamp(20px,3.2vw,30px)}
   <div class="strip">
     <div><b>2,690.-</b><span>ต่อท่าน จองพร้อมที่พัก <s>3,500</s></span></div>
     <div><b>15 ม.ค.–10 มิ.ย. 70</b><span>เที่ยวสบาย อังคาร–พฤหัสฯ</span></div>
-    <div><b>กรุ๊ปเล็ก 6–9 ท่าน</b><span>สูงสุด 12 ท่าน · มาเดี่ยวจอยได้</span></div>
+    <div><b>จอยกรุ๊ป 6–9 ท่าน/คัน</b><span>กรุ๊ปส่วนตัว 6 ท่านขึ้นไป · สูงสุด 18 ท่าน/ทริป</span></div>
     <div><b>มัดจำ 500.-</b><span>ต่อท่าน ล็อกสิทธิ์ทันที</span></div>
   </div>
   <div class="btns"><a class="btn fill" href="#book">จองแพ็กเกจเลย</a><a class="btn" href="#plan">ดูกำหนดการ</a></div>
@@ -246,7 +246,7 @@ footer .hand{color:#fff;font-size:clamp(20px,3.2vw,30px)}
 <section class="band" id="rounds" style="padding-top:10px">
   <div class="wrap">
     <h2>รอบเดินทางปี 2570</h2>
-    <p class="lead">ทุกรอบเดินทางวันอังคาร–พฤหัสบดี กรุ๊ปละ 6–9 ท่าน รับสูงสุดไม่เกิน <span class="capn">12</span> ท่าน ที่นั่งอัปเดตทันทีที่มีผู้จอง</p>
+    <p class="lead">ทุกรอบเดินทางวันอังคาร–พฤหัสบดี จอยกรุ๊ป 6–9 ท่าน/คัน หรือกรุ๊ปส่วนตัว 6 ท่านขึ้นไป รับสูงสุด <span class="capn">18</span> ท่าน/ทริป ที่นั่งอัปเดตทันทีที่มีผู้จอง</p>
     <div class="rounds" id="roundList"></div>
   </div>
 </section>
@@ -257,19 +257,25 @@ footer .hand{color:#fff;font-size:clamp(20px,3.2vw,30px)}
     <p class="lead">เลือกรอบหลัก 1 รอบ และรอบสำรองอีก 2 รอบ (รวม 3 ช่วงเวลา) เพื่อความชัวร์ในการจัดกรุ๊ปและล็อกห้องพัก</p>
     <div class="book">
       <form class="card" id="f" novalidate>
-        <fieldset><legend>1. รูปแบบแพ็กเกจ</legend>
+        <fieldset><legend>รูปแบบกรุ๊ป</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="group" value="join" checked><span class="dot"></span><span><b>จอยกรุ๊ป</b><small>เดินทางร่วมกับท่านอื่น 6–9 ท่าน/คัน มาเดี่ยวได้</small></span></label>
+            <label class="opt"><input type="radio" name="group" value="private"><span class="dot"></span><span><b>กรุ๊ปส่วนตัว</b><small>เหมาเฉพาะกลุ่ม 6 ท่านขึ้นไป สูงสุด 18 ท่าน</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>รูปแบบแพ็กเกจ</legend>
           <div class="opts">
             <label class="opt"><input type="radio" name="type" value="stay" checked><span class="dot"></span><span><b>พร้อมที่พักโครงการ</b><small>2,690 บาท/ท่าน + ค่าห้อง</small></span></label>
             <label class="opt"><input type="radio" name="type" value="own"><span class="dot"></span><span><b>เฉพาะแพ็กเกจ</b><small>2,990 บาท/ท่าน จัดหาที่พักเอง</small></span></label>
           </div>
           <div id="hotelBox" style="margin-top:12px"><label class="l" for="hotel">เลือกที่พัก</label><select id="hotel"></select></div>
         </fieldset>
-        <fieldset><legend>2. รอบเดินทาง</legend>
+        <fieldset><legend>รอบเดินทาง</legend>
           <div class="row"><div><label class="l" for="round">รอบหลัก</label><select id="round"></select></div><div><label class="l" for="b1">รอบสำรอง 1</label><select id="b1"></select></div></div>
           <div class="row"><div><label class="l" for="b2">รอบสำรอง 2</label><select id="b2"></select></div>
             <div><span class="l">จำนวนผู้เดินทาง</span><div class="stepper"><button type="button" id="minus" aria-label="ลดจำนวน">−</button><output id="people">2</output><button type="button" id="plus" aria-label="เพิ่มจำนวน">+</button><span class="note">ท่าน</span></div></div></div>
         </fieldset>
-        <fieldset><legend>3. ข้อมูลผู้จอง</legend>
+        <fieldset><legend>ข้อมูลผู้จอง</legend>
           <div class="row"><div><label class="l" for="name">ชื่อ–นามสกุล</label><input type="text" id="name" autocomplete="name" maxlength="80"></div><div><label class="l" for="phone">เบอร์โทรศัพท์</label><input type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="08xxxxxxxx" maxlength="12"></div></div>
           <div class="row"><div><label class="l" for="line">LINE ID (ถ้ามี)</label><input type="text" id="line" maxlength="40"></div><div><label class="l" for="note">หมายเหตุ</label><input type="text" id="note" maxlength="200" placeholder="เช่น อาหารที่แพ้ จอยทริป/เหมากรุ๊ป"></div></div>
         </fieldset>
@@ -327,7 +333,7 @@ footer .hand{color:#fff;font-size:clamp(20px,3.2vw,30px)}
   <div class="wrap">
     <h2>เงื่อนไขการจองและการชำระเงิน</h2>
     <ol class="cond">
-      <li><b>จำนวนผู้เดินทาง:</b> 6–9 ท่าน/ทริป รับสูงสุดไม่เกิน 12 ท่าน (กรณีไม่ถึง 6 ท่าน สอบถามเงื่อนไขกรุ๊ปรวมหรือราคาเหมาได้เพิ่มเติม)</li>
+      <li><b>จำนวนผู้เดินทาง:</b> จอยกรุ๊ป 6–9 ท่าน/คัน · กรุ๊ปส่วนตัว 6 ท่านขึ้นไป รับสูงสุดไม่เกิน 18 ท่าน/ทริป (กรณีไม่ถึง 6 ท่าน สอบถามเงื่อนไขกรุ๊ปรวมหรือราคาเหมาได้เพิ่มเติม)</li>
       <li><b>งวดที่ 1 (มัดจำยืนยันสิทธิ์):</b> ชำระ 500 บาท/ท่าน ทันทีที่จอง (ขอสงวนสิทธิ์ไม่คืนเงินมัดจำทุกกรณี)</li>
       <li><b>งวดที่ 2 (ชำระ 50% ของยอดคงเหลือ):</b> ชำระเมื่อยืนยันวันเดินทาง จำนวนคน และที่พัก (คำนวณจากยอดรวม หักมัดจำ 500 บ./ท่าน แล้วแบ่งชำระครึ่งหนึ่ง)
         <ul><li>การเลื่อนวันเดินทาง: แจ้งล่วงหน้าอย่างน้อย 10 วันก่อนวันเดินทางเดิม (ไม่คืนเงินมัดจำ)</li><li>การเปลี่ยนสิทธิ์เป็นที่พัก: นำยอดชำระงวดที่ 2 ไปแลกเป็นสิทธิ์เข้าพักกับที่พักที่ร่วมโครงการได้ (ใช้สิทธิ์ภายใน 30 มิ.ย. 2570)</li></ul></li>
@@ -371,7 +377,7 @@ const PKG = {stay: 2690, own: 2990}, DEP = 500;
 const HOTELS = [['h01','น้ำหอม รีสอร์ท','อ.ทัพทัน',800],['h02','เรนทรี โฮมสเตย์','เกาะเทโพ',800],['h03','ทุ่งเกาะเทโพโอเค','เกาะเทโพ',800],['h04','พญาไม้ รีสอร์ท','เกาะเทโพ',800],['h05','ธาราฮิลล์ อุทัยธานี','อ.เมือง · ห้องราคา 800',800],['h11','ธาราฮิลล์ อุทัยธานี','อ.เมือง · ห้องราคา 1,400',1400],['h06','กบอุทัย รีสอร์ท','อ.เมือง',1400],['h07','บ้านน่านอน','อ.เมือง',1400],['h08','อุทัยธานี รีสอร์ท','อ.เมือง',1400],['h09','ค่ำนี้ที่อุทัย','อ.เมือง',1400],['h10','อุไทย เฮอริเทจ','อ.เมือง',2400]];
 const ROUND_IDS = ['2027-01-19','2027-01-26','2027-02-02','2027-02-09','2027-02-16','2027-02-23','2027-03-02','2027-03-09','2027-03-16','2027-03-23','2027-03-30','2027-04-20','2027-04-27','2027-05-11','2027-05-25','2027-06-01','2027-06-08'];
 const MON = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
-let CAP = 12, people = 2;
+let CAP = 18, people = 2;
 let rounds = ROUND_IDS.map((d,i) => ({id:'r'+String(i+1).padStart(2,'0'), start:d, used:0, open:true}));
 const fmt = n => Number(n).toLocaleString('th-TH');
 const dt = iso => { const [y,m,d] = iso.split('-').map(Number); return {y:y+543, m, d}; };
@@ -409,7 +415,8 @@ function renderReceipt(){
   const c = calc();
   $('hotelBox').style.display = c.type === 'stay' ? '' : 'none';
   $('people').textContent = people;
-  const rows = [['รอบเดินทาง', c.r ? span(c.r.start) : 'ยังไม่เลือก'], ['ที่พัก', c.type === 'stay' ? (c.h ? c.h[1] : '—') : 'จัดหาเอง'], [`แพ็กเกจ ${fmt(PKG[c.type])} × ${people}`, fmt(PKG[c.type]*people)]];
+  const grp = (document.querySelector('input[name=group]:checked')||{}).value === 'private' ? 'กรุ๊ปส่วนตัว' : 'จอยกรุ๊ป';
+  const rows = [['รูปแบบกรุ๊ป', grp], ['รอบเดินทาง', c.r ? span(c.r.start) : 'ยังไม่เลือก'], ['ที่พัก', c.type === 'stay' ? (c.h ? c.h[1] : '—') : 'จัดหาเอง'], [`แพ็กเกจ ${fmt(PKG[c.type])} × ${people}`, fmt(PKG[c.type]*people)]];
   if (c.acc) rows.push([`ค่าที่พัก 2 คืน ${fmt(c.acc)} × ${people}`, fmt(c.acc*people)]);
   $('rBody').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('') +
     `<tr class="tot"><td>ยอดรวม</td><td>${fmt(c.total)} บาท</td></tr>` +
@@ -440,19 +447,20 @@ function load(){
     .catch(e => { clearTimeout(t); $('msg').textContent = 'โหลดข้อมูลไม่สำเร็จ: ' + e.message; });
 }
 
-$('f').addEventListener('change', renderReceipt);
+$('f').addEventListener('change', e => { if (e.target.name === 'group' && e.target.value === 'private' && people < 6) people = 6; renderReceipt(); });
 $('minus').addEventListener('click', () => { people = Math.max(1, people - 1); renderReceipt(); });
 $('plus').addEventListener('click', () => { const r = rounds.find(x => x.id === $('round').value); people = Math.min(r ? Math.max(1, left(r)) : CAP, people + 1); renderReceipt(); });
 $('copyAcc').addEventListener('click', async () => { try { await navigator.clipboard.writeText('3732577600'); $('copyAcc').textContent = 'คัดลอกแล้ว'; } catch(e) { $('copyAcc').textContent = 'กดค้างที่เลขบัญชีเพื่อคัดลอก'; } });
 $('f').addEventListener('submit', e => {
   e.preventDefault();
   const msg = $('msg'), c = calc();
-  const d = {action:'rak_book', type:c.type, hotel:$('hotel').value, round:$('round').value, backup1:$('b1').value, backup2:$('b2').value, people,
+  const d = {action:'rak_book', group:(document.querySelector('input[name=group]:checked')||{}).value||'join', type:c.type, hotel:$('hotel').value, round:$('round').value, backup1:$('b1').value, backup2:$('b2').value, people,
     name:$('name').value.trim(), phone:$('phone').value.replace(/\D/g,''), line:$('line').value.trim(), note:$('note').value.trim(), consent:$('consent').checked};
   if (!d.round) return msg.textContent = 'กรุณาเลือกรอบหลัก';
   if (!d.backup1 || !d.backup2) return msg.textContent = 'กรุณาเลือกรอบสำรองให้ครบ 2 รอบ';
   if (new Set([d.round,d.backup1,d.backup2]).size < 3) return msg.textContent = 'รอบหลักและรอบสำรองต้องไม่ซ้ำกัน';
   if (c.r && people > left(c.r)) return msg.textContent = `รอบนี้เหลือที่นั่ง ${left(c.r)} ที่`;
+  if (d.group === 'private' && people < 6) return msg.textContent = 'กรุ๊ปส่วนตัวต้องมีผู้เดินทาง 6 ท่านขึ้นไป';
   if (d.name.length < 4) return msg.textContent = 'กรุณากรอกชื่อ–นามสกุล';
   if (!/^0\d{8,9}$/.test(d.phone)) return msg.textContent = 'เบอร์โทรไม่ถูกต้อง';
   if (!d.consent) return msg.textContent = 'กรุณาติ๊กยอมรับเงื่อนไข';
