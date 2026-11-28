@@ -134,6 +134,15 @@ input[type=text],input[type=tel],select{width:100%;min-height:48px;font:16px "Sa
 .drop img{max-width:100%;max-height:220px;border-radius:8px}
 .drop small{font:14px "Sarabun",sans-serif;color:var(--mute)}
 .slipok{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:#eef5e3;color:var(--olive-d);font-weight:600}
+.chk{max-width:760px;margin:22px auto 0;background:#fff;border-radius:6px;padding:28px clamp(16px,3vw,28px) 24px;box-shadow:0 10px 26px rgba(0,0,0,.08);position:relative}
+.chk .tape.a{left:40%;top:-14px}
+.res{display:none;margin-top:18px;border-top:1.5px dashed rgba(74,106,46,.4);padding-top:16px}
+.res .stat{display:inline-block;font:20px "Sriracha",cursive;padding:4px 16px;border-radius:999px;margin:4px 0 10px}
+.inst{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px dashed #d9cfb4}
+.inst b{font-weight:600}.inst small{display:block;color:var(--mute)}
+.chip{font:16px "Sriracha",cursive;padding:3px 12px;border-radius:999px;white-space:nowrap;text-align:center}
+.s-paid{background:#d7efc8;color:#2f5a17}.s-pending{background:#fff1b8;color:#7a5b00}.s-rejected{background:#f8d7d3;color:#9b2c1f}.s-unpaid{background:#ffe2c4;color:#8a4b00}.s-cancel{background:#e0e0e0;color:#555}
+.inst .btn{grid-column:1/-1;min-height:42px;font-size:17px;justify-self:start;padding:0 18px}
 /* pay & cond */
 .bank{max-width:760px;margin:24px auto 0;background:var(--paper2);border:2.5px solid var(--olive);border-radius:28px;padding:24px;text-align:center}
 .bank .acc{font:clamp(30px,5vw,40px) "Sriracha",cursive;color:var(--olive);white-space:nowrap}
@@ -158,7 +167,7 @@ footer .hand{color:#fff;font-size:clamp(20px,3.2vw,30px)}
 </head>
 <body>
 <nav><div class="wrap">
-  <a href="#top">หน้าแรก</a><a href="#highlights">ไฮไลต์</a><a href="#plan">กำหนดการ</a><a href="#price">ราคา &amp; ที่พัก</a><a href="#rounds">รอบเดินทาง</a><a href="#pay">ชำระเงิน</a><a href="#more">เที่ยวเพิ่ม</a><a class="cta" href="#book">จองเลย</a>
+  <a href="#top">หน้าแรก</a><a href="#highlights">ไฮไลต์</a><a href="#plan">กำหนดการ</a><a href="#price">ราคา &amp; ที่พัก</a><a href="#rounds">รอบเดินทาง</a><a href="#check">เช็กสถานะ</a><a href="#pay">ชำระเงิน</a><a href="#more">เที่ยวเพิ่ม</a><a class="cta" href="#book">จองเลย</a>
 </div></nav>
 
 <header class="hero" id="top">
@@ -275,6 +284,19 @@ footer .hand{color:#fff;font-size:clamp(20px,3.2vw,30px)}
         <table><tbody id="rBody"></tbody></table>
       </aside>
     </div>
+  </div>
+</section>
+
+<section class="band" id="check" style="padding-top:10px">
+  <div class="wrap">
+    <h2>เช็กสถานะการจอง</h2>
+    <p class="lead">กรอกรหัสจองและเบอร์โทรที่ใช้จอง เพื่อดูว่าแต่ละงวดชำระผ่านแล้วหรือยัง</p>
+    <form class="chk" id="chk" novalidate><span class="tape a"></span>
+      <div class="row"><div><label class="l" for="cRef">รหัสจอง</label><input type="text" id="cRef" placeholder="เช่น UTK03-AB12" maxlength="12" autocapitalize="characters"></div><div><label class="l" for="cPhone">เบอร์โทรที่ใช้จอง</label><input type="tel" id="cPhone" inputmode="numeric" placeholder="08xxxxxxxx" maxlength="12"></div></div>
+      <button class="btn fill" type="submit" id="cBtn" style="width:100%;margin-top:14px">ดูสถานะ</button>
+      <div class="msg" id="cMsg" role="status" aria-live="polite"></div>
+      <div class="res" id="cRes" aria-live="polite"></div>
+    </form>
   </div>
 </section>
 
@@ -438,7 +460,7 @@ $('f').addEventListener('submit', e => {
   const done = r => { btn.disabled = false; btn.textContent = 'ยืนยันการจอง';
     if (!r.ok){ msg.textContent = r.msg; load(); return; }
     renderReceipt(); $('ref').textContent = r.ref; $('rTitle').textContent = `${longDate(r.start)} · ${r.people} ท่าน · ${r.hotel}`;
-    $('receipt').classList.add('done'); $('sRef').value = r.ref; $('sPhone').value = d.phone; $('sInst').value = '1'; $('receipt').scrollIntoView({behavior:'smooth', block:'start'});
+    $('receipt').classList.add('done'); $('sRef').value = r.ref; $('sPhone').value = d.phone; $('sInst').value = '1'; $('cRef').value = r.ref; $('cPhone').value = d.phone; $('receipt').scrollIntoView({behavior:'smooth', block:'start'});
     if (live) load(); };
   if (live) call(d).then(done).catch(err => done({ok:false, msg:'บันทึกไม่สำเร็จ: ' + err.message}));
   else { c.r.used += people; setTimeout(() => { renderRounds(); done({ok:true, ref:'UTK' + d.round.slice(1) + '-DEMO', start:c.r.start, people, hotel: c.type==='stay'?c.h[1]:'จัดหาที่พักเอง'}); }, 400); }
@@ -483,6 +505,47 @@ $('slip').addEventListener('submit', async e => {
     $('sFile').value = ''; slipFile = null; $('sPrev').textContent = '📎 แตะเพื่อเลือกรูปสลิป';
   } catch(err) { msg.textContent = 'ส่งไม่สำเร็จ: ' + (err.message || err); }
   finally { btn.disabled = false; btn.textContent = 'ส่งสลิป'; }
+});
+
+const ST = {paid:['ผ่านแล้ว','s-paid'], pending:['รอตรวจสลิป','s-pending'], rejected:['สลิปไม่ผ่าน','s-rejected'], unpaid:['ยังไม่ชำระ','s-unpaid']};
+function statClass(t){ return /ยกเลิก/.test(t) ? 's-cancel' : /ไม่ผ่าน/.test(t) ? 's-rejected' : /รอตรวจ/.test(t) ? 's-pending' : /ชำระ/.test(t) ? 's-paid' : 's-unpaid'; }
+function showCheck(r, phone){
+  const box = $('cRes'); box.textContent = ''; box.style.display = 'block';
+  const h = document.createElement('div');
+  const t = document.createElement('div'); t.className = 'hand'; t.style.fontSize = '22px'; t.textContent = r.ref + ' · ' + r.name; h.appendChild(t);
+  const d = document.createElement('div'); d.className = 'note'; d.textContent = `เดินทาง ${longDate(r.start)} · ${r.people} ท่าน · ${r.hotel} · ยอดรวม ${fmt(r.total)} บาท`; h.appendChild(d);
+  const st = document.createElement('span'); st.className = 'stat ' + statClass(r.status); st.textContent = r.status; h.appendChild(st);
+  box.appendChild(h);
+  let nextShown = false;
+  r.inst.forEach(i => {
+    const row = document.createElement('div'); row.className = 'inst';
+    const left = document.createElement('div');
+    const b = document.createElement('b'); b.textContent = `งวด ${i.n}${i.n===1?' มัดจำ':''} · ${fmt(i.amount)} บาท`; left.appendChild(b);
+    const sm = document.createElement('small'); sm.textContent = 'กำหนดชำระ: ' + (/^\d{4}-\d{2}-\d{2}$/.test(i.due) ? 'ภายใน ' + longDate(i.due) : i.due) + (i.note ? ' · เหตุผล: ' + i.note : ''); left.appendChild(sm);
+    const chip = document.createElement('span'); const m = ST[i.s] || ST.unpaid; chip.className = 'chip ' + m[1]; chip.textContent = m[0];
+    row.appendChild(left); row.appendChild(chip);
+    if (!r.cancelled && !nextShown && (i.s === 'unpaid' || i.s === 'rejected')) {
+      nextShown = true;
+      const a = document.createElement('a'); a.className = 'btn'; a.href = '#slip'; a.textContent = i.s === 'rejected' ? `ส่งสลิปงวด ${i.n} ใหม่` : `แนบสลิปงวด ${i.n}`;
+      a.addEventListener('click', () => { $('sRef').value = r.ref; $('sPhone').value = phone; $('sInst').value = String(i.n); });
+      row.appendChild(a);
+    }
+    box.appendChild(row);
+  });
+}
+$('chk').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('cMsg'); msg.textContent = ''; $('cRes').style.display = 'none';
+  const ref = $('cRef').value.trim().toUpperCase(), phone = $('cPhone').value.replace(/\D/g,'');
+  if (!/^UTK\d{2}-[0-9A-Z]{4}$/.test(ref)) return msg.textContent = 'กรุณากรอกรหัสจองให้ถูกต้อง เช่น UTK03-AB12';
+  if (!/^0\d{8,9}$/.test(phone)) return msg.textContent = 'เบอร์โทรไม่ถูกต้อง';
+  const btn = $('cBtn'); btn.disabled = true; btn.textContent = 'กำลังค้นหา…';
+  try {
+    const r = live ? await call({action:'rak_check', ref, phone}) : {ok:true, ref, name:'ตัวอย่าง', start:'2027-02-02', people:2, hotel:'ธาราฮิลล์', total:8180, status:'ชำระงวด 1 แล้ว', inst:[{n:1,amount:1000,due:'ทันทีที่จอง',s:'paid'},{n:2,amount:3590,due:'เมื่อเจ้าหน้าที่ยืนยันวัน คน และที่พัก',s:'rejected',note:'ยอดไม่ครบ'},{n:3,amount:3590,due:'2027-01-26',s:'unpaid'}]};
+    if (!r.ok) { msg.textContent = r.msg; return; }
+    showCheck(r, phone);
+  } catch(err) { msg.textContent = 'เช็กไม่สำเร็จ: ' + (err.message || err); }
+  finally { btn.disabled = false; btn.textContent = 'ดูสถานะ'; }
 });
 renderTiers(); renderRounds(); renderReceipt(); lazyImages(); load();
 }
