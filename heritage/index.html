@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="วอเชอร์ห้องพัก อุไทย เฮอริเทจ 2,400 บาท/ห้อง/คืน โดยสมาคมธุรกิจท่องเที่ยวอุทัยธานี">
+<meta name="description" content="วอเชอร์ห้องพัก Uthai Heritage Hotel 2,400 บาท/ห้อง/คืน">
 <title>วอเชอร์ห้องพัก อุไทย เฮอริเทจ</title>
 <link href="https://fonts.googleapis.com/css2?family=Sriracha&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -19,7 +19,8 @@ h1,h2,h3,.hand{font-family:"Sriracha","Sarabun",cursive;font-weight:400;margin:0
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 header{background:var(--teak);color:#fff;padding:22px 0 30px;clip-path:polygon(0 0,100% 0,100% 88%,90% 95%,78% 90%,64% 97%,50% 91%,36% 97%,22% 90%,10% 96%,0 90%)}
 header .wrap{display:flex;gap:14px;align-items:center}
-.logo{flex:none;width:62px;height:62px;border-radius:50%;background:#fff url(../img/logo_assoc.jpg) center/112% no-repeat}
+.logo{flex:none;width:110px;height:auto;display:block}
+.vlogo{width:64px;height:auto;flex:none}
 header h1{font-size:clamp(26px,6vw,36px)}
 header p{margin:2px 0 0;opacity:.9;font-size:15px}
 .card{background:var(--card);border:2.5px solid var(--teak2);border-radius:26px;padding:22px clamp(16px,4vw,28px);margin:22px 0}
@@ -79,8 +80,8 @@ footer a{color:var(--teak)}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="logo" role="img" aria-label="ตราสมาคมธุรกิจท่องเที่ยวอุทัยธานี"></div>
-  <div><h1>วอเชอร์ห้องพัก อุไทย เฮอริเทจ</h1><p>สมาคมธุรกิจท่องเที่ยวอุทัยธานี</p></div></div></header>
+<header><div class="wrap"><img class="logo" src="hotel_logo.png" alt="Uthai Heritage Hotel">
+  <div><h1>วอเชอร์ห้องพัก<br>อุไทย เฮอริเทจ</h1><p>Uthai Heritage Hotel · สำรองห้องพัก โทร 082-623-9426</p></div></div></header>
 
 <main class="wrap">
   <section class="card offer" id="offer">
@@ -113,7 +114,7 @@ footer a{color:var(--teak)}
 
   <section id="vbox" aria-live="polite">
     <div class="voucher" id="voucher">
-      <div class="vtop"><div><div class="hand">วอเชอร์ห้องพัก อุไทย เฮอริเทจ</div><small>สมาคมธุรกิจท่องเที่ยวอุทัยธานี</small></div><span class="chip" id="vStatus"></span></div>
+      <div class="vtop"><div style="display:flex;align-items:center;gap:12px"><img class="vlogo" src="hotel_logo.png" alt=""><div><div class="hand">วอเชอร์ห้องพัก<br>อุไทย เฮอริเทจ</div><small>Uthai Heritage Hotel</small></div></div><span class="chip" id="vStatus"></span></div>
       <div class="vbody">
         <div>
           <div class="note">รหัสวอเชอร์</div>
@@ -181,7 +182,7 @@ footer a{color:var(--teak)}
   </section>
 </main>
 
-<footer>สมาคมธุรกิจท่องเที่ยวอุทัยธานี โทร. 098-663-9595, 081-038-3722<br><a href="../">แพ็กเกจเที่ยว 3 วัน 2 คืน</a> · <a href="#staff" id="staffLink">สำหรับเจ้าหน้าที่</a></footer>
+<footer>Uthai Heritage Hotel · สำรองห้องพัก โทร 082-623-9426<br><a href="#staff" id="staffLink">สำหรับเจ้าหน้าที่</a></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
