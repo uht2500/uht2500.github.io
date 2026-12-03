@@ -86,11 +86,12 @@ footer a{color:var(--teak)}
   <section class="card offer" id="offer">
     <div class="hand" style="color:var(--mute);font-size:18px">ราคาพิเศษ</div>
     <div class="price">2,400.- <small>/ห้อง/คืน</small></div>
+    <div class="note">จากราคาปกติ <s>3,000</s> บาท ลด 20%</div>
     <div class="facts">
       <div><b>พักได้ 2 ท่าน/ห้อง</b><span>อุไทย เฮอริเทจ อ.เมือง อุทัยธานี</span></div>
       <div><b>มัดจำในงาน 500 บาท</b><span>ต่อห้อง/คืน ล็อคสิทธิ์ทันที</span></div>
       <div><b>ส่วนที่เหลือ 1,900 บาท</b><span>ต่อห้อง/คืน ชำระที่โรงแรมวันเข้าพัก</span></div>
-      <div><b>เข้าพักคืนอาทิตย์–พฤหัสบดี</b><span>15 ม.ค. – 30 มิ.ย. 2570 นัดวันกับโรงแรม โทร 082-623-9426</span></div>
+      <div><b>เข้าพักได้ 15 ม.ค. – 30 มิ.ย. 2570</b><span>คืนอาทิตย์–พฤหัสบดี · คืนศุกร์–เสาร์และวันหยุดนักขัตฤกษ์ จ่ายเพิ่ม 300 บาท</span></div>
     </div>
   </section>
 
@@ -104,7 +105,7 @@ footer a{color:var(--teak)}
       <label class="l">จำนวน (ห้อง/คืน)</label>
       <div class="stepper"><button type="button" id="minus" aria-label="ลดจำนวน">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="เพิ่มจำนวน">+</button><span class="note">ห้อง/คืน (สูงสุด 10)</span></div>
       <div class="total"><span>ยอดรวม <b id="tTotal">2,400 บาท</b></span><span>มัดจำวันนี้ <b id="tDep">500 บาท</b></span></div>
-      <label class="check"><input type="checkbox" id="consent"><span>ยอมรับเงื่อนไขวอเชอร์ด้านล่าง และยินยอมให้ใช้ชื่อกับเบอร์โทรเพื่อติดต่อเรื่องการเข้าพักนี้</span></label>
+      <label class="check"><input type="checkbox" id="consent"><span>ยอมรับ<a href="#terms" style="color:var(--teak)">เงื่อนไขวอเชอร์</a> และยินยอมให้ใช้ชื่อกับเบอร์โทรเพื่อติดต่อเรื่องการเข้าพักนี้</span></label>
       <button class="btn fill" type="submit" id="submit" style="width:100%;margin-top:16px">รับวอเชอร์</button>
       <div class="msg" id="msg" role="status" aria-live="polite"></div>
     </form>
@@ -127,7 +128,7 @@ footer a{color:var(--teak)}
         </div>
         <div id="vqr"></div>
       </div>
-      <div class="stub"><b>เงื่อนไข:</b> <span id="vValid"></span> · พักได้ 2 ท่าน/ห้อง · ชำระส่วนที่เหลือที่โรงแรมวันเข้าพัก · นัดวันเข้าพักล่วงหน้ากับโรงแรม โทร 082-623-9426 · แสดงวอเชอร์นี้ตอนเช็กอิน · ไม่คืนเงินมัดจำ</div>
+      <div class="stub"><b>เงื่อนไข:</b> <span id="vValid"></span> · พักได้ 2 ท่าน/ห้อง · สำรองห้องพักกับโรงแรมล่วงหน้าอย่างน้อย 7 วัน โทร 082-623-9426 · ชำระส่วนที่เหลือที่โรงแรมวันเข้าพัก · แสดงวอเชอร์นี้ตอนเช็กอิน · <b>ไม่คืนเงินมัดจำ</b> กรณียกเลิกหลังแจ้งวันเข้าพักแล้ว หรือไม่มาใช้สิทธิ์ภายใน 30 มิ.ย. 2570</div>
     </div>
     <div class="vactions">
       <button class="btn fill" type="button" id="save">บันทึกวอเชอร์เป็นรูป</button>
@@ -139,6 +140,18 @@ footer a{color:var(--teak)}
       <div class="vactions" id="vstaffActs"></div>
       <div class="msg" id="vsMsg"></div>
     </div>
+  </section>
+
+  <section class="card" id="terms">
+    <h2>เงื่อนไขวอเชอร์</h2>
+    <ol style="margin:0;padding-left:22px">
+      <li>ราคา 2,400 บาท/ห้อง/คืน (จากปกติ 3,000 บาท ลด 20%) พักได้ 2 ท่าน/ห้อง</li>
+      <li>ชำระมัดจำ 500 บาท/ห้อง/คืน ที่งาน ส่วนที่เหลือ 1,900 บาท ชำระที่โรงแรมวันเข้าพัก</li>
+      <li>เข้าพักได้ระหว่าง 15 ม.ค. – 30 มิ.ย. 2570 คืนวันอาทิตย์–พฤหัสบดี</li>
+      <li>คืนวันศุกร์–เสาร์ และวันหยุดนักขัตฤกษ์ ชำระเพิ่ม 300 บาท/ห้อง/คืน (ชำระที่โรงแรม 2,200 บาท)</li>
+      <li>สำรองห้องพักกับโรงแรมล่วงหน้าอย่างน้อย 7 วันก่อนเข้าพัก โทร 082-623-9426 และแสดงวอเชอร์ตอนเช็กอิน</li>
+      <li><b>ไม่คืนเงินมัดจำ</b> กรณียกเลิกหลังแจ้งวันเข้าพักแล้ว หรือไม่มาใช้สิทธิ์ภายใน 30 มิ.ย. 2570</li>
+    </ol>
   </section>
 
   <section class="card" id="lookup">
