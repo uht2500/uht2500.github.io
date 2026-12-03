@@ -103,6 +103,7 @@ footer a{color:var(--teak)}
         <div><label class="l" for="name">ชื่อ–นามสกุล</label><input type="text" id="name" autocomplete="name" maxlength="80"></div>
         <div><label class="l" for="phone">เบอร์โทรศัพท์</label><input type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="08xxxxxxxx" maxlength="12"></div>
       </div>
+      <label class="l" for="lineid">LINE ID ของคุณ</label><input type="text" id="lineid" maxlength="40" autocapitalize="off" autocomplete="off" placeholder="ใช้ยืนยันตัวตนตอนส่งสลิปทาง LINE">
       <label class="l">จำนวน (ห้อง/คืน)</label>
       <div class="stepper"><button type="button" id="minus" aria-label="ลดจำนวน">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="เพิ่มจำนวน">+</button><span class="note">ห้อง/คืน (สูงสุด 10)</span></div>
       <div class="total"><span>ยอดรวม <b id="tTotal">2,400 บาท</b></span><span>มัดจำวันนี้ <b id="tDep">500 บาท</b></span></div>
@@ -121,6 +122,7 @@ footer a{color:var(--teak)}
           <div class="code" id="vCode"></div>
           <dl>
             <dt>ชื่อ</dt><dd id="vName"></dd>
+            <dt id="vLineT">LINE ID</dt><dd id="vLine"></dd>
             <dt>จำนวน</dt><dd id="vQty"></dd>
             <dt>ยอดรวม</dt><dd id="vTotal"></dd>
             <dt>มัดจำ</dt><dd id="vDep"></dd>
@@ -134,6 +136,7 @@ footer a{color:var(--teak)}
     <div class="vactions">
       <button class="btn fill" type="button" id="save">บันทึกวอเชอร์เป็นรูป</button>
       <button class="btn" type="button" id="copy">คัดลอกลิงก์วอเชอร์</button>
+      <a class="btn" href="https://lin.ee/ik1E23c" target="_blank" rel="noopener" style="background:#06c755;border-color:#06c755;color:#fff">แอด LINE โรงแรม ส่งสลิป</a>
     </div>
     <p class="note" id="vHint">เก็บภาพหน้าจอหรือลิงก์วอเชอร์ไว้เป็นหลักฐาน แล้วชำระมัดจำกับเจ้าหน้าที่ที่บูธ สถานะจะเปลี่ยนเป็น "ชำระมัดจำแล้ว"</p>
     <div class="card" id="vstaff" style="display:none">
@@ -175,7 +178,7 @@ footer a{color:var(--teak)}
     </form>
     <div id="sPanel" style="display:none">
       <div class="sum" id="sSum"></div>
-      <div class="row" style="margin-top:10px"><input type="text" id="sFind" placeholder="ค้นหารหัส ชื่อ หรือเบอร์" aria-label="ค้นหา"><button class="btn" type="button" id="sRefresh">รีเฟรชรายการ</button></div>
+      <div class="row" style="margin-top:10px"><input type="text" id="sFind" placeholder="ค้นหารหัส ชื่อ เบอร์ หรือ LINE ID" aria-label="ค้นหา"><button class="btn" type="button" id="sRefresh">รีเฟรชรายการ</button></div>
       <div class="slist" id="sList"></div>
     </div>
     <div class="msg" id="sMsg"></div>
@@ -204,12 +207,12 @@ $('plus').onclick = () => { qty = Math.min(10, qty+1); renderTotal(); };
 
 function showVoucher(v){
   cur = v; $('vbox').style.display = 'block';
-  $('vCode').textContent = v.code; $('vName').textContent = v.name; $('vQty').textContent = `${v.qty} ห้อง/คืน (พักได้ 2 ท่าน/ห้อง)`;
+  $('vCode').textContent = v.code; $('vName').textContent = v.name; $('vLine').textContent = v.line || ''; $('vLineT').style.display = $('vLine').style.display = v.line ? '' : 'none'; $('vQty').textContent = `${v.qty} ห้อง/คืน (พักได้ 2 ท่าน/ห้อง)`;
   $('vTotal').textContent = fmt(v.total) + ' บาท'; $('vDep').textContent = fmt(v.deposit) + ' บาท' + (v.paidAt ? ` · รับเมื่อ ${v.paidAt}` : '');
   $('vBal').textContent = fmt(v.balance) + ' บาท'; $('vValid').textContent = v.valid;
   const st = $('vStatus'); st.textContent = v.status + (v.usedAt ? ' ' + v.usedAt.slice(0,10) : ''); st.className = 'chip ' + stClass(v.status);
   const q = $('vqr'); q.textContent = ''; if (typeof QRCode === 'function') new QRCode(q, {text: vUrl(v.code), width:140, height:140, colorDark:'#6b3e1f', correctLevel:QRCode.CorrectLevel.M});
-  $('vHint').textContent = v.status === 'รอชำระมัดจำ' ? 'เก็บภาพหน้าจอหรือลิงก์วอเชอร์ไว้เป็นหลักฐาน แล้วชำระมัดจำกับเจ้าหน้าที่ที่บูธ สถานะจะเปลี่ยนเป็น "ชำระมัดจำแล้ว"'
+  $('vHint').textContent = v.status === 'รอชำระมัดจำ' ? 'บันทึกวอเชอร์เป็นรูปไว้ แล้วชำระมัดจำที่บูธ หรือโอนพร้อมเพย์แล้วแอด LINE โรงแรม ส่งสลิป + รูปวอเชอร์ เจ้าหน้าที่ยืนยันแล้วสถานะจะเปลี่ยนเป็น "ชำระมัดจำแล้ว"'
     : v.status === 'ชำระมัดจำแล้ว' ? 'วอเชอร์พร้อมใช้ โทรนัดวันเข้าพักกับโรงแรม 082-623-9426 แล้วแสดงวอเชอร์นี้ตอนเช็กอิน' : '';
   renderVStaff();
   $('vbox').scrollIntoView({behavior:'smooth', block:'start'});
@@ -234,9 +237,10 @@ function staffButtons(code, status, acts, msgEl, after){
 
 $('f').addEventListener('submit', async e => {
   e.preventDefault(); const msg = $('msg'); msg.textContent = '';
-  const d = {action:'hrt_buy', name:$('name').value.trim(), phone:$('phone').value.replace(/\D/g,''), qty, consent:$('consent').checked};
+  const d = {action:'hrt_buy', name:$('name').value.trim(), phone:$('phone').value.replace(/\D/g,''), line:$('lineid').value.trim(), qty, consent:$('consent').checked};
   if (d.name.length < 4) return msg.textContent = 'กรุณากรอกชื่อ–นามสกุล';
   if (!/^0\d{8,9}$/.test(d.phone)) return msg.textContent = 'เบอร์โทรไม่ถูกต้อง';
+  if (d.line.length < 2) return msg.textContent = 'กรุณากรอก LINE ID เพื่อใช้ยืนยันตอนส่งสลิป';
   if (!d.consent) return msg.textContent = 'กรุณาติ๊กยอมรับเงื่อนไข';
   const b = $('submit'); b.disabled = true; b.textContent = 'กำลังออกวอเชอร์…';
   try { const v = await call(d); if (!v.ok) { msg.textContent = v.msg; return; }
@@ -273,10 +277,10 @@ async function loadList(){
   try { const r = await call({action:'hrt_staff', pin:sess.get(), op:'list'}); if (!r.ok) { m.textContent = r.msg; if (r.auth === false) logout(); return; }
     const list = $('sList'); list.textContent = ''; const q = $('sFind').value.trim().toUpperCase();
     $('sSum').innerHTML = ''; [['วอเชอร์ทั้งหมด', r.count + ' ใบ'], ['มัดจำที่รับแล้ว', fmt(r.paid) + ' บาท']].forEach(([a,b]) => { const s = document.createElement('span'); s.textContent = a + ' '; const bb = document.createElement('b'); bb.textContent = b; s.appendChild(bb); $('sSum').appendChild(s); });
-    r.list.filter(x => !q || (x.code + ' ' + x.name + ' ' + x.phone).toUpperCase().includes(q)).forEach(x => {
+    r.list.filter(x => !q || (x.code + ' ' + x.name + ' ' + x.phone + ' ' + (x.line||'')).toUpperCase().includes(q)).forEach(x => {
       const it = document.createElement('div'); it.className = 'sitem';
       const l = document.createElement('div'); const t = document.createElement('b'); t.textContent = x.code; l.appendChild(t);
-      const s = document.createElement('div'); s.className = 'note'; s.textContent = `${x.name} · ${x.phone} · ${x.qty} ห้อง/คืน · มัดจำ ${fmt(x.deposit)}`; l.appendChild(s);
+      const s = document.createElement('div'); s.className = 'note'; s.textContent = `${x.name} · ${x.phone}${x.line ? ' · LINE ' + x.line : ''} · ${x.qty} ห้อง/คืน · มัดจำ ${fmt(x.deposit)}`; l.appendChild(s);
       const c = document.createElement('span'); c.className = 'chip ' + stClass(x.status); c.textContent = x.status;
       const acts = document.createElement('div'); acts.className = 'acts';
       const open = document.createElement('button'); open.type = 'button'; open.className = 'btn sm'; open.textContent = 'เปิดวอเชอร์';
