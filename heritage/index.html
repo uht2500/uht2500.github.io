@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="วอเชอร์ห้องพัก อุไทย เฮอริเทจ 2,400 บาท/ห้อง/คืน โดยสมาคมธุรกิจท่องเที่ยวอุทัยธานี">
+<title>วอเชอร์ห้องพัก อุไทย เฮอริเทจ</title>
+<link href="https://fonts.googleapis.com/css2?family=Sriracha&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a heritage-house gift voucher, warm and trustworthy, quick to buy at a fair booth
+   IDEA: a printed hotel voucher with a perforated stub, kept on the phone instead of paper
+   PICTURE: the voucher itself — code, QR and status chip — is the hero once bought
+   COLOUR and TYPE: cream paper #f7f1df, teak brown #6b3e1f, olive #4a6a2e for paid; Sriracha heads, Sarabun body
+   LAYOUT: offer → buy form → voucher → lookup → staff panel */
+:root{color-scheme:light;--paper:#f7f1df;--card:#fffdf6;--teak:#6b3e1f;--teak2:#8a5a2b;--olive:#4a6a2e;--ink:#2f2a22;--mute:#6b6253;--bad:#b3372a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(900px 600px at 50% 0,#fffaf0,var(--paper) 70%) fixed;color:var(--ink);font:17px/1.6 "Sarabun",system-ui,sans-serif}
+h1,h2,h3,.hand{font-family:"Sriracha","Sarabun",cursive;font-weight:400;margin:0;line-height:1.2}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{background:var(--teak);color:#fff;padding:22px 0 30px;clip-path:polygon(0 0,100% 0,100% 88%,90% 95%,78% 90%,64% 97%,50% 91%,36% 97%,22% 90%,10% 96%,0 90%)}
+header .wrap{display:flex;gap:14px;align-items:center}
+.logo{flex:none;width:62px;height:62px;border-radius:50%;background:#fff url(../img/logo_assoc.jpg) center/112% no-repeat}
+header h1{font-size:clamp(26px,6vw,36px)}
+header p{margin:2px 0 0;opacity:.9;font-size:15px}
+.card{background:var(--card);border:2.5px solid var(--teak2);border-radius:26px;padding:22px clamp(16px,4vw,28px);margin:22px 0}
+.offer{text-align:center}
+.price{font:clamp(40px,10vw,56px)/1 "Sriracha",cursive;color:var(--teak);margin:6px 0}
+.price small{font-size:.4em;color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;text-align:left}
+.facts div{background:#fbf3e3;border-radius:14px;padding:10px 12px}
+.facts b{display:block;color:var(--teak);font-weight:600}
+.facts span{font-size:15px;color:var(--mute)}
+h2{font-size:28px;color:var(--teak);margin-bottom:12px}
+label.l{display:block;font:18px "Sriracha",cursive;color:var(--teak);margin:12px 0 6px}
+input[type=text],input[type=tel],input[type=password]{width:100%;min-height:48px;font:16px "Sarabun",sans-serif;border:1.5px solid rgba(107,62,31,.4);border-radius:12px;padding:10px 14px;background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:48px;height:48px;border-radius:12px;border:2px solid var(--teak2);background:#fff;color:var(--teak);font-size:22px;cursor:pointer}
+.stepper output{min-width:44px;text-align:center;font:26px "Sriracha",cursive;color:var(--teak)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--mute);margin-top:14px}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--teak)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:18px "Sriracha",cursive;border:2px solid var(--teak2);color:var(--teak);background:#fff;cursor:pointer;text-decoration:none}
+.btn.fill{background:var(--teak);color:#fff;border-color:var(--teak)}
+.btn.ok{background:var(--olive);border-color:var(--olive);color:#fff}
+.btn.sm{min-height:40px;font-size:16px;padding:0 14px}
+.btn:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #e0a72e;outline-offset:2px}
+.total{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1.5px dashed rgba(107,62,31,.35);margin-top:16px;padding-top:12px}
+.total b{font:22px "Sriracha",cursive;color:var(--teak);white-space:nowrap}
+.msg{min-height:1.4em;color:var(--bad);font-weight:600;margin-top:10px}
+/* voucher */
+#vbox{display:none}
+.voucher{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(60,35,10,.18);position:relative}
+.vtop{background:var(--teak);color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.vtop .chip{font-size:16px}
+.vtop .hand{font-size:22px}.vtop small{display:block;opacity:.85;font-size:13px}
+.vbody{display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:14px;padding:18px 20px;align-items:start}
+.code{font:clamp(30px,8vw,40px) "Sriracha",cursive;color:var(--teak);letter-spacing:.04em;white-space:nowrap}
+.vbody dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 0 0;font-size:15px}
+.vbody dt{color:var(--mute)}.vbody dd{margin:0;font-weight:600}
+#vqr{width:148px;height:148px;background:#fff;display:grid;place-items:center}
+#vqr img,#vqr canvas{width:140px!important;height:140px!important}
+.stub{border-top:2px dashed #d8c7a8;padding:14px 20px 18px;background:#fffaf0;font-size:14px;color:var(--mute)}
+.stub b{color:var(--ink)}
+.chip{display:inline-block;font:17px "Sriracha",cursive;padding:3px 14px;border-radius:999px;white-space:nowrap}
+.st-wait{background:#fff1b8;color:#7a5b00}.st-paid{background:#d7efc8;color:#2f5a17}.st-used{background:#d9e4f5;color:#23406e}.st-cancel{background:#e0e0e0;color:#555}
+.vactions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.note{font-size:14px;color:var(--mute)}
+/* staff */
+#staff{display:none}
+.slist{display:grid;gap:10px;margin-top:12px}
+.sitem{background:#fff;border:1.5px solid rgba(107,62,31,.25);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center}
+.sitem .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.sum{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.sum b{color:var(--teak);font-size:18px}
+footer{text-align:center;padding:26px 16px 40px;color:var(--mute);font-size:14px}
+footer a{color:var(--teak)}
+@media(max-width:560px){.facts,.row{grid-template-columns:minmax(0,1fr)}.vbody{grid-template-columns:minmax(0,1fr)}#vqr{justify-self:center}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo" role="img" aria-label="ตราสมาคมธุรกิจท่องเที่ยวอุทัยธานี"></div>
+  <div><h1>วอเชอร์ห้องพัก อุไทย เฮอริเทจ</h1><p>สมาคมธุรกิจท่องเที่ยวอุทัยธานี</p></div></div></header>
+
+<main class="wrap">
+  <section class="card offer" id="offer">
+    <div class="hand" style="color:var(--mute);font-size:18px">ราคาพิเศษ</div>
+    <div class="price">2,400.- <small>/ห้อง/คืน</small></div>
+    <div class="facts">
+      <div><b>พักได้ 2 ท่าน/ห้อง</b><span>อุไทย เฮอริเทจ อ.เมือง อุทัยธานี</span></div>
+      <div><b>มัดจำในงาน 500 บาท</b><span>ต่อห้อง/คืน ล็อคสิทธิ์ทันที</span></div>
+      <div><b>ส่วนที่เหลือ 1,900 บาท</b><span>ต่อห้อง/คืน ชำระที่โรงแรมวันเข้าพัก</span></div>
+      <div><b>เข้าพักคืนอาทิตย์–พฤหัสบดี</b><span>15 ม.ค. – 30 มิ.ย. 2570 นัดวันกับโรงแรม โทร 082-623-9426</span></div>
+    </div>
+  </section>
+
+  <section class="card" id="buy">
+    <h2>ซื้อวอเชอร์</h2>
+    <form id="f" novalidate>
+      <div class="row">
+        <div><label class="l" for="name">ชื่อ–นามสกุล</label><input type="text" id="name" autocomplete="name" maxlength="80"></div>
+        <div><label class="l" for="phone">เบอร์โทรศัพท์</label><input type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="08xxxxxxxx" maxlength="12"></div>
+      </div>
+      <label class="l">จำนวน (ห้อง/คืน)</label>
+      <div class="stepper"><button type="button" id="minus" aria-label="ลดจำนวน">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="เพิ่มจำนวน">+</button><span class="note">ห้อง/คืน (สูงสุด 10)</span></div>
+      <div class="total"><span>ยอดรวม <b id="tTotal">2,400 บาท</b></span><span>มัดจำวันนี้ <b id="tDep">500 บาท</b></span></div>
+      <label class="check"><input type="checkbox" id="consent"><span>ยอมรับเงื่อนไขวอเชอร์ด้านล่าง และยินยอมให้ใช้ชื่อกับเบอร์โทรเพื่อติดต่อเรื่องการเข้าพักนี้</span></label>
+      <button class="btn fill" type="submit" id="submit" style="width:100%;margin-top:16px">รับวอเชอร์</button>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section id="vbox" aria-live="polite">
+    <div class="voucher" id="voucher">
+      <div class="vtop"><div><div class="hand">วอเชอร์ห้องพัก อุไทย เฮอริเทจ</div><small>สมาคมธุรกิจท่องเที่ยวอุทัยธานี</small></div><span class="chip" id="vStatus"></span></div>
+      <div class="vbody">
+        <div>
+          <div class="note">รหัสวอเชอร์</div>
+          <div class="code" id="vCode"></div>
+          <dl>
+            <dt>ชื่อ</dt><dd id="vName"></dd>
+            <dt>จำนวน</dt><dd id="vQty"></dd>
+            <dt>ยอดรวม</dt><dd id="vTotal"></dd>
+            <dt>มัดจำ</dt><dd id="vDep"></dd>
+            <dt>ชำระที่โรงแรม</dt><dd id="vBal"></dd>
+          </dl>
+        </div>
+        <div id="vqr"></div>
+      </div>
+      <div class="stub"><b>เงื่อนไข:</b> <span id="vValid"></span> · พักได้ 2 ท่าน/ห้อง · ชำระส่วนที่เหลือที่โรงแรมวันเข้าพัก · นัดวันเข้าพักล่วงหน้ากับโรงแรม โทร 082-623-9426 · แสดงวอเชอร์นี้ตอนเช็กอิน · ไม่คืนเงินมัดจำ</div>
+    </div>
+    <div class="vactions">
+      <button class="btn fill" type="button" id="save">บันทึกวอเชอร์เป็นรูป</button>
+      <button class="btn" type="button" id="copy">คัดลอกลิงก์วอเชอร์</button>
+    </div>
+    <p class="note" id="vHint">เก็บภาพหน้าจอหรือลิงก์วอเชอร์ไว้เป็นหลักฐาน แล้วชำระมัดจำกับเจ้าหน้าที่ที่บูธ สถานะจะเปลี่ยนเป็น "ชำระมัดจำแล้ว"</p>
+    <div class="card" id="vstaff" style="display:none">
+      <h3 style="color:var(--teak)">สำหรับเจ้าหน้าที่</h3>
+      <div class="vactions" id="vstaffActs"></div>
+      <div class="msg" id="vsMsg"></div>
+    </div>
+  </section>
+
+  <section class="card" id="lookup">
+    <h2>ดูวอเชอร์ของฉัน</h2>
+    <form id="lf" novalidate>
+      <div class="row">
+        <div><label class="l" for="lCode">รหัสวอเชอร์</label><input type="text" id="lCode" placeholder="HRT-XXXXX" maxlength="9" autocapitalize="characters"></div>
+        <div><label class="l" for="lPhone">เบอร์โทรที่ใช้ซื้อ</label><input type="tel" id="lPhone" inputmode="numeric" placeholder="08xxxxxxxx" maxlength="12"></div>
+      </div>
+      <button class="btn" type="submit" id="lBtn" style="width:100%;margin-top:14px">เปิดวอเชอร์</button>
+      <div class="msg" id="lMsg"></div>
+    </form>
+  </section>
+
+  <section class="card" id="staff">
+    <h2>โหมดเจ้าหน้าที่</h2>
+    <form id="pf" novalidate style="display:flex;gap:10px;align-items:end;flex-wrap:wrap">
+      <div style="flex:1;min-width:160px"><label class="l" for="pin">รหัสเจ้าหน้าที่</label><input type="password" id="pin" inputmode="numeric" maxlength="12" autocomplete="off"></div>
+      <button class="btn fill" type="submit">เข้าสู่ระบบ</button>
+    </form>
+    <div id="sPanel" style="display:none">
+      <div class="sum" id="sSum"></div>
+      <div class="row" style="margin-top:10px"><input type="text" id="sFind" placeholder="ค้นหารหัส ชื่อ หรือเบอร์" aria-label="ค้นหา"><button class="btn" type="button" id="sRefresh">รีเฟรชรายการ</button></div>
+      <div class="slist" id="sList"></div>
+    </div>
+    <div class="msg" id="sMsg"></div>
+  </section>
+</main>
+
+<footer>สมาคมธุรกิจท่องเที่ยวอุทัยธานี โทร. 098-663-9595, 081-038-3722<br><a href="../">แพ็กเกจเที่ยว 3 วัน 2 คืน</a> · <a href="#staff" id="staffLink">สำหรับเจ้าหน้าที่</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+{
+const API = 'https://script.google.com/macros/s/AKfycbxDrhrwwGt-zgYzeZ-Ds89aHKdI7A0o8RYmlfmZY7QGw62MjwPuew1k84s2U8KS7OcRMQ/exec';
+const call = d => fetch(API, {method:'POST', body: JSON.stringify(d), credentials:'omit'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString('th-TH');
+const store = { get(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+const sess = { get(){ try { return sessionStorage.getItem('hrtPin') || ''; } catch(e){ return ''; } }, set(v){ try { sessionStorage.setItem('hrtPin', v); } catch(e){} } };
+const stClass = s => s === 'ชำระมัดจำแล้ว' ? 'st-paid' : s === 'ใช้สิทธิ์แล้ว' ? 'st-used' : s === 'ยกเลิก' ? 'st-cancel' : 'st-wait';
+const vUrl = code => location.origin + location.pathname + '?v=' + encodeURIComponent(code);
+let qty = 1, cur = null;
+
+function renderTotal(){ $('qty').textContent = qty; $('tTotal').textContent = fmt(2400*qty) + ' บาท'; $('tDep').textContent = fmt(500*qty) + ' บาท'; }
+$('minus').onclick = () => { qty = Math.max(1, qty-1); renderTotal(); };
+$('plus').onclick = () => { qty = Math.min(10, qty+1); renderTotal(); };
+
+function showVoucher(v){
+  cur = v; $('vbox').style.display = 'block';
+  $('vCode').textContent = v.code; $('vName').textContent = v.name; $('vQty').textContent = `${v.qty} ห้อง/คืน (พักได้ 2 ท่าน/ห้อง)`;
+  $('vTotal').textContent = fmt(v.total) + ' บาท'; $('vDep').textContent = fmt(v.deposit) + ' บาท' + (v.paidAt ? ` · รับเมื่อ ${v.paidAt}` : '');
+  $('vBal').textContent = fmt(v.balance) + ' บาท'; $('vValid').textContent = v.valid;
+  const st = $('vStatus'); st.textContent = v.status + (v.usedAt ? ' ' + v.usedAt.slice(0,10) : ''); st.className = 'chip ' + stClass(v.status);
+  const q = $('vqr'); q.textContent = ''; if (typeof QRCode === 'function') new QRCode(q, {text: vUrl(v.code), width:140, height:140, colorDark:'#6b3e1f', correctLevel:QRCode.CorrectLevel.M});
+  $('vHint').textContent = v.status === 'รอชำระมัดจำ' ? 'เก็บภาพหน้าจอหรือลิงก์วอเชอร์ไว้เป็นหลักฐาน แล้วชำระมัดจำกับเจ้าหน้าที่ที่บูธ สถานะจะเปลี่ยนเป็น "ชำระมัดจำแล้ว"'
+    : v.status === 'ชำระมัดจำแล้ว' ? 'วอเชอร์พร้อมใช้ โทรนัดวันเข้าพักกับโรงแรม 082-623-9426 แล้วแสดงวอเชอร์นี้ตอนเช็กอิน' : '';
+  renderVStaff();
+  $('vbox').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function renderVStaff(){
+  const pin = sess.get(), box = $('vstaff'), acts = $('vstaffActs'); acts.textContent = ''; $('vsMsg').textContent = '';
+  if (!pin || !cur) { box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  staffButtons(cur.code, cur.status, acts, $('vsMsg'), v => showVoucher(v));
+}
+function staffButtons(code, status, acts, msgEl, after){
+  const add = (label, cls, op, extra, ask) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sm ' + cls; b.textContent = label;
+    b.onclick = async () => { if (ask && !confirm(ask)) return; let stay = ''; if (op === 'use') { stay = prompt('วันที่เข้าพัก (เช่น 2027-02-14) เว้นว่างได้', '') || ''; }
+      b.disabled = true; msgEl.textContent = '';
+      try { const r = await call({action:'hrt_staff', pin:sess.get(), op, code, stay, ...extra}); if (!r.ok) { msgEl.textContent = r.msg; if (r.auth === false) logout(); return; } after(r); if ($('sPanel').style.display !== 'none') loadList(); }
+      catch(e){ msgEl.textContent = 'ไม่สำเร็จ: ' + e.message; } finally { b.disabled = false; } };
+    acts.appendChild(b); };
+  if (status === 'รอชำระมัดจำ') { add('รับมัดจำ: เงินสด', 'ok', 'deposit', {method:'cash'}); add('รับมัดจำ: โอน', 'ok', 'deposit', {method:'transfer'}); }
+  if (status === 'ชำระมัดจำแล้ว') add('ใช้สิทธิ์เข้าพักแล้ว', 'fill', 'use', {}, `ยืนยันใช้สิทธิ์วอเชอร์ ${code}? ใช้แล้วจะใช้ซ้ำไม่ได้`);
+  if (status === 'รอชำระมัดจำ' || status === 'ชำระมัดจำแล้ว') add('ยกเลิก', '', 'cancel', {}, `ยืนยันยกเลิกวอเชอร์ ${code}?`);
+}
+
+$('f').addEventListener('submit', async e => {
+  e.preventDefault(); const msg = $('msg'); msg.textContent = '';
+  const d = {action:'hrt_buy', name:$('name').value.trim(), phone:$('phone').value.replace(/\D/g,''), qty, consent:$('consent').checked};
+  if (d.name.length < 4) return msg.textContent = 'กรุณากรอกชื่อ–นามสกุล';
+  if (!/^0\d{8,9}$/.test(d.phone)) return msg.textContent = 'เบอร์โทรไม่ถูกต้อง';
+  if (!d.consent) return msg.textContent = 'กรุณาติ๊กยอมรับเงื่อนไข';
+  const b = $('submit'); b.disabled = true; b.textContent = 'กำลังออกวอเชอร์…';
+  try { const v = await call(d); if (!v.ok) { msg.textContent = v.msg; return; }
+    const mine = store.get('hrtMine') || {}; mine[v.code] = d.phone; store.set('hrtMine', mine);
+    history.replaceState(null, '', '?v=' + v.code); $('f').reset(); qty = 1; renderTotal(); showVoucher(v); }
+  catch(err){ msg.textContent = 'ไม่สำเร็จ: ' + err.message; } finally { b.disabled = false; b.textContent = 'รับวอเชอร์'; }
+});
+async function openVoucher(code, phone, msgEl){
+  msgEl.textContent = '';
+  try { const v = await call({action:'hrt_view', code, phone}); if (!v.ok) { msgEl.textContent = v.msg; return; }
+    if (phone) { const mine = store.get('hrtMine') || {}; mine[v.code] = phone; store.set('hrtMine', mine); }
+    history.replaceState(null, '', '?v=' + v.code); showVoucher(v); }
+  catch(err){ msgEl.textContent = 'เปิดไม่สำเร็จ: ' + err.message; }
+}
+$('lf').addEventListener('submit', e => { e.preventDefault();
+  const code = $('lCode').value.trim().toUpperCase(), phone = $('lPhone').value.replace(/\D/g,'');
+  if (!/^HRT-[A-Z0-9]{5}$/.test(code)) return $('lMsg').textContent = 'รหัสวอเชอร์ไม่ถูกต้อง (เช่น HRT-7K2MQ)';
+  if (!/^0\d{8,9}$/.test(phone)) return $('lMsg').textContent = 'เบอร์โทรไม่ถูกต้อง';
+  openVoucher(code, phone, $('lMsg')); });
+
+$('copy').onclick = async () => { if (!cur) return; try { await navigator.clipboard.writeText(vUrl(cur.code)); $('copy').textContent = 'คัดลอกแล้ว'; } catch(e){ $('copy').textContent = vUrl(cur.code); } };
+$('save').onclick = async () => {
+  if (!cur || typeof html2canvas !== 'function') return;
+  const b = $('save'); b.disabled = true;
+  try { const c = await html2canvas($('voucher'), {scale:2, backgroundColor:'#ffffff'});
+    const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = cur.code + '.png'; document.body.appendChild(a); a.click(); a.remove(); }
+  catch(e){ $('vHint').textContent = 'บันทึกรูปไม่สำเร็จ ให้แคปหน้าจอแทน'; } finally { b.disabled = false; }
+};
+
+// staff
+function logout(){ sess.set(''); $('sPanel').style.display = 'none'; $('pf').style.display = 'flex'; renderVStaff(); }
+async function loadList(){
+  const m = $('sMsg'); m.textContent = '';
+  try { const r = await call({action:'hrt_staff', pin:sess.get(), op:'list'}); if (!r.ok) { m.textContent = r.msg; if (r.auth === false) logout(); return; }
+    const list = $('sList'); list.textContent = ''; const q = $('sFind').value.trim().toUpperCase();
+    $('sSum').innerHTML = ''; [['วอเชอร์ทั้งหมด', r.count + ' ใบ'], ['มัดจำที่รับแล้ว', fmt(r.paid) + ' บาท']].forEach(([a,b]) => { const s = document.createElement('span'); s.textContent = a + ' '; const bb = document.createElement('b'); bb.textContent = b; s.appendChild(bb); $('sSum').appendChild(s); });
+    r.list.filter(x => !q || (x.code + ' ' + x.name + ' ' + x.phone).toUpperCase().includes(q)).forEach(x => {
+      const it = document.createElement('div'); it.className = 'sitem';
+      const l = document.createElement('div'); const t = document.createElement('b'); t.textContent = x.code; l.appendChild(t);
+      const s = document.createElement('div'); s.className = 'note'; s.textContent = `${x.name} · ${x.phone} · ${x.qty} ห้อง/คืน · มัดจำ ${fmt(x.deposit)}`; l.appendChild(s);
+      const c = document.createElement('span'); c.className = 'chip ' + stClass(x.status); c.textContent = x.status;
+      const acts = document.createElement('div'); acts.className = 'acts';
+      const open = document.createElement('button'); open.type = 'button'; open.className = 'btn sm'; open.textContent = 'เปิดวอเชอร์';
+      open.onclick = async () => { const v = await call({action:'hrt_staff', pin:sess.get(), op:'get', code:x.code}); if (v.ok) { history.replaceState(null, '', '?v=' + v.code); showVoucher(v); } };
+      acts.appendChild(open); staffButtons(x.code, x.status, acts, m, () => {});
+      it.append(l, c, acts); list.appendChild(it); });
+    if (!list.children.length) list.textContent = 'ยังไม่มีรายการ';
+  } catch(err){ m.textContent = 'โหลดรายการไม่สำเร็จ: ' + err.message; }
+}
+function showStaff(){ $('staff').style.display = 'block'; if (sess.get()) { $('pf').style.display = 'none'; $('sPanel').style.display = 'block'; loadList(); } }
+$('pf').addEventListener('submit', async e => { e.preventDefault(); const pin = $('pin').value.trim(); if (!pin) return;
+  try { const r = await call({action:'hrt_staff', pin, op:'login'}); if (!r.ok) { $('sMsg').textContent = r.msg; return; }
+    sess.set(pin); $('pin').value = ''; showStaff(); renderVStaff(); } catch(err){ $('sMsg').textContent = 'เข้าสู่ระบบไม่สำเร็จ: ' + err.message; } });
+$('sRefresh').onclick = loadList; $('sFind').oninput = loadList;
+$('staffLink').onclick = () => { showStaff(); };
+if (location.hash === '#staff' || sess.get()) showStaff();
+
+renderTotal();
+const qv = new URLSearchParams(location.search).get('v');
+if (qv) { const code = qv.toUpperCase(); const mine = store.get('hrtMine') || {}; openVoucher(code, mine[code] || '', $('lMsg')); }
+}
+</script>
+</body>
+</html>
